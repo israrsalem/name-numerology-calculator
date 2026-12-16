@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Name Numerology Calculator (Pythagorean &amp; Chaldean)</title>
+<meta name="description" content="Free name numerology calculator. Find your Expression, Soul Urge and Personality numbers with Pythagorean and Chaldean systems. Full guides at Check My Numerology.">
+<link rel="canonical" href="https://israrsalem.github.io/name-numerology-calculator/">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f7f7fb;color:#1d1d2b;margin:0;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px}
+h1{font-size:2rem;margin:0 0 8px}
+.card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 14px rgba(0,0,0,.06);margin:20px 0}
+input,select,button{font-size:1rem;padding:12px;border-radius:10px;border:1px solid #ccd;width:100%;box-sizing:border-box;margin:6px 0}
+button{background:#5b3cc4;color:#fff;border:0;cursor:pointer;font-weight:600}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.box{background:#f1edff;border-radius:12px;padding:14px;text-align:center}
+.box b{display:block;font-size:2rem;color:#5b3cc4}
+a{color:#5b3cc4}
+footer{font-size:.9rem;color:#666;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Free Name Numerology Calculator</h1>
+<p>Enter your full birth name to find your Expression (Destiny), Soul Urge and Personality numbers. For detailed meanings of every number, visit <a href="https://checkmynumerology.com/">Check My Numerology</a>.</p>
+<div class="card">
+<label for="nm">Full birth name</label>
+<input id="nm" placeholder="e.g. John Michael Smith">
+<label for="sys">System</label>
+<select id="sys"><option value="p">Pythagorean</option><option value="c">Chaldean</option></select>
+<button id="go">Calculate</button>
+<div class="res" id="res" hidden>
+<div class="box">Expression<b id="ex">-</b></div>
+<div class="box">Soul Urge<b id="su">-</b></div>
+<div class="box">Personality<b id="pe">-</b></div>
+</div>
+<p id="bd" style="font-size:.9rem;color:#555"></p>
+</div>
+<div class="card">
+<h2>What do these numbers mean?</h2>
+<p><strong>Expression number</strong> comes from all the letters in your name and shows your natural talents. <strong>Soul Urge number</strong> uses the vowels and shows your inner desires. <strong>Personality number</strong> uses the consonants and shows how others see you.</p>
+<p>Read full number meanings, life path guides and more free calculators on <a href="https://checkmynumerology.com/">checkmynumerology.com</a>.</p>
+</div>
+<footer>Open source on <a href="https://github.com/israrsalem/name-numerology-calculator">GitHub</a> · Made by <a href="https://checkmynumerology.com/">Check My Numerology</a></footer>
+</div>
+<script>
+var P={a:1,b:2,c:3,d:4,e:5,f:6,g:7,h:8,i:9,j:1,k:2,l:3,m:4,n:5,o:6,p:7,q:8,r:9,s:1,t:2,u:3,v:4,w:5,x:6,y:7,z:8};
+var C={a:1,b:2,c:3,d:4,e:5,f:8,g:3,h:5,i:1,j:1,k:2,l:3,m:4,n:5,o:7,p:8,q:1,r:2,s:3,t:4,u:6,v:6,w:6,x:5,y:1,z:7};
+function red(n){while(n>9&&n!==11&&n!==22&&n!==33){n=String(n).split('').reduce(function(a,b){return a+ +b},0)}return n}
+document.getElementById('go').onclick=function(){
+var t=document.getElementById('nm').value.toLowerCase().replace(/[^a-z]/g,'');if(!t)return;
+var m=document.getElementById('sys').value==='c'?C:P,all=0,v=0,k=0,parts=[];
+for(var i=0;i<t.length;i++){var ch=t[i],n=m[ch];all+=n;if('aeiou'.indexOf(ch)>-1)v+=n;else k+=n;parts.push(ch.toUpperCase()+'='+n)}
+document.getElementById('ex').textContent=red(all);document.getElementById('su').textContent=red(v);document.getElementById('pe').textContent=red(k);
+document.getElementById('bd').textContent='Letter breakdown: '+parts.join(', ');document.getElementById('res').hidden=false};
+</script>
+</body>
+</html>
